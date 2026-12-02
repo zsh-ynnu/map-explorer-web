@@ -1,0 +1,12 @@
+{
+  "name": "map-explorer-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "地图探险家 · 地图学刷题（纯静态网页版，可部署到 GitHub Pages）",
+  "scripts": {
+    "build:data": "node tools/build-data.mjs",
+    "test": "node tools/test-logic.mjs",
+    "serve": "node tools/serve.mjs"
+  }
+}

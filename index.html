@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>地图探险家 · 地图学刷题</title>
+    <meta name="description" content="地图学章节刷题：单选、多选、判断、填空、问答，积分与地图碎片收集。纯静态网页，学习进度保存在本机浏览器。" />
+    <meta name="theme-color" content="#0a3558" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a3558'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='%23f8d678'%3E%E2%8C%96%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <style>
+      /*
+       * 把小程序的设计单位 rpx 映射成 rem：设计稿宽 750rpx。
+       * 这里让 1rem = 100rpx，并且把整体宽度上限锁定在 480px，
+       * 于是手机上是等比缩放、电脑上是一张居中的手机卡片。
+       */
+      html {
+        font-size: calc(min(100vw, 480px) / 7.5);
+        -webkit-text-size-adjust: 100%;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app" class="app-frame">
+      <main id="view" class="view-root">
+        <div class="loading">正在展开探险地图…</div>
+      </main>
+
+      <nav id="tabbar" class="tabbar" aria-label="底部导航" hidden>
+        <button type="button" class="tab-item" data-path="/home">
+          <span class="tab-icon" aria-hidden="true">⌂</span>
+          <span class="tab-label">大厅</span>
+        </button>
+        <button type="button" class="tab-item" data-path="/map">
+          <span class="tab-icon" aria-hidden="true">⌁</span>
+          <span class="tab-label">闯关</span>
+        </button>
+        <button type="button" class="tab-item" data-path="/collection">
+          <span class="tab-icon" aria-hidden="true">◫</span>
+          <span class="tab-label">收藏</span>
+        </button>
+        <button type="button" class="tab-item" data-path="/profile">
+          <span class="tab-icon" aria-hidden="true">◉</span>
+          <span class="tab-label">我的</span>
+        </button>
+      </nav>
+    </div>
+
+    <noscript>
+      <p style="padding: 24px; color: #fff; text-align: center">这个页面需要启用 JavaScript 才能运行。</p>
+    </noscript>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

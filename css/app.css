@@ -1,0 +1,403 @@
+/* ============================================================================
+   地图探险家（网页版）· 全局样式
+   对应小程序：app.wxss + custom-tab-bar/index.wxss
+   ----------------------------------------------------------------------------
+   单位约定：原小程序的长度单位已统一换算为 rem（1rem = 原 100 单位），
+             根字号由 HTML 端设置，因此视觉比例与小程序一致。
+   标签映射：view → div，text → span，image → img，page → body，
+             scroll-view → div；类名一律沿用原 WXML/WXSS。
+   加载顺序：本文件先加载，页面样式见 pages.css（须在本文件之后加载）。
+   本文件不含任何外部字体、框架或网络资源。
+   ============================================================================ */
+
+/* ---------- 基础重置（原 app.wxss） ---------- */
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: #203f4c;
+  background: #0b2733; /* 网页专有：深色底色，让居中的 .app-frame 更像手机卡片 */
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  /*
+   * 重要：根元素 html 的字号被用作 rpx 的换算基准（1rem = 100rpx），
+   * 数值很大（手机宽 390 时约 52px）。如果没有下面这行，body 会继承那个大字号，
+   * 任何"没有显式设置 font-size"的块元素，行盒都会被撑到 60px 以上，
+   * 表现为页面里莫名出现大段空白。这里给 body 一个正常的基准字号；
+   * rem 单位不受影响（rem 永远相对 html，而不是 body）。
+   */
+  font-size: 0.3rem;
+  line-height: 1.5;
+}
+
+div,
+span,
+button,
+input,
+textarea,
+img {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  line-height: 1.2;
+  /* 网页端补充：去掉浏览器默认按钮外观，避免与自定义样式叠加 */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 原微信小程序用于去掉按钮默认边框，网页端保留该规则（无副作用） */
+button::after {
+  border: 0;
+}
+
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* 网页端补充：输入框的键盘焦点样式（小程序没有这个概念），
+   保留可见焦点环，不要用 outline: none 破坏无障碍。 */
+input:focus-visible,
+textarea:focus-visible {
+  outline: 0.02rem solid rgba(22, 117, 112, 0.65);
+  outline-offset: 0.02rem;
+  border-color: #21736f;
+}
+
+/* 可点击元素统一的键盘焦点样式 */
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 0.02rem solid rgba(195, 145, 55, 0.75);
+  outline-offset: 0.02rem;
+}
+
+/* 网页端补充：可点击元素的手型光标与按钮禁用态 */
+button,
+.tab-item {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+/* ---------- 网页专有：应用外壳 ---------- */
+
+#app {
+  min-height: 100vh;
+}
+
+.app-frame {
+  position: relative;
+  width: 100%;
+  /* 7.5rem = 750rpx，即小程序的设计宽度。
+     根字号由 index.html 设为 min(100vw, 480px)/7.5，
+     所以手机上是满宽等比缩放，电脑上固定为 480px 的手机卡片。 */
+  max-width: 7.5rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  overflow-x: hidden;
+  background: #edf4ee; /* 承接原 page 的背景色，宽屏下不露出 body 深色 */
+}
+
+/* 宽屏时把 .app-frame 当作手机卡片，左右加柔和阴影。
+   注：媒体查询中的 rem 按根字号初始值计算，所以这里用 px。 */
+@media (min-width: 480px) {
+  .app-frame {
+    box-shadow: 0 0 2.4rem rgba(3, 25, 36, 0.55);
+  }
+}
+
+/* 移动端动态视口高度渐进增强 */
+@supports (min-height: 100dvh) {
+  .app-frame {
+    min-height: 100dvh;
+  }
+}
+
+/* ---------- 公共组件（原 app.wxss） ---------- */
+
+.page {
+  min-height: 100vh;
+  /* 底部留白避开固定定位的 tabbar，并叠加安全区（无安全区设备为 0） */
+  padding: 0.28rem 0.28rem calc(1.78rem + env(safe-area-inset-bottom, 0px));
+}
+
+.ocean-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 5%, #3d9fa3 0, transparent 35%),
+    linear-gradient(155deg, #0a2f4e 0, #126b70 44%, #d8eadc 44%, #edf4ee 100%);
+}
+
+.card {
+  border: 0.02rem solid rgba(255, 255, 255, 0.82);
+  border-radius: 0.28rem;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0.16rem 0.38rem rgba(6, 39, 53, 0.11);
+}
+
+.eyebrow {
+  color: #c39137;
+  font-size: 0.2rem;
+  font-weight: 800;
+  letter-spacing: 0.03rem;
+}
+
+.primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0.88rem;
+  padding: 0 0.28rem;
+  border-radius: 0.18rem;
+  color: #4b2d08;
+  font-size: 0.29rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f8d678, #e8a62d);
+  box-shadow: 0 0.1rem 0.2rem rgba(155, 96, 18, 0.2);
+}
+
+.ghost-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0.76rem;
+  padding: 0 0.24rem;
+  border: 0.02rem solid rgba(23, 104, 104, 0.18);
+  border-radius: 0.15rem;
+  color: #19736e;
+  font-size: 0.26rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.muted {
+  color: #748484;
+  font-size: 0.23rem;
+  line-height: 1.7;
+}
+
+.tag {
+  display: inline-flex;
+  padding: 0.05rem 0.12rem;
+  border-radius: 0.1rem;
+  color: #2e766d;
+  font-size: 0.2rem;
+  background: #e0f2e8;
+}
+
+.empty {
+  padding: 1rem 0.4rem;
+  color: #738685;
+  text-align: center;
+}
+
+.loading {
+  padding: 1rem 0;
+  color: #718783;
+  text-align: center;
+  font-size: 0.26rem;
+}
+
+/* ---------- 底部导航（原 custom-tab-bar/index.wxss） ----------
+   原 WXSS 里的 :host 规则用于小程序自定义组件宿主，网页中 .tabbar 直接挂载，
+   无需转换。网页版把它改为固定定位，并用 left/transform/width 限制在
+   .app-frame 的宽度内，避免在宽屏上横跨整个页面。 */
+
+.tabbar {
+  position: fixed;
+  z-index: 120;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 7.5rem);
+  display: flex;
+  min-height: 1.12rem;
+  padding: 0.1rem 0.16rem calc(0.1rem + env(safe-area-inset-bottom, 0px));
+  border-top: 0.01rem solid rgba(24, 97, 101, 0.12);
+  background: rgba(255, 253, 244, 0.98);
+  box-shadow: 0 -0.1rem 0.3rem rgba(6, 39, 53, 0.1);
+  transform: translateX(-50%);
+}
+
+.tab-item {
+  display: flex;
+  flex: 1;
+  min-height: 0.88rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.18rem;
+  color: #718486;
+}
+
+.tab-item:active {
+  background: #edf4ee;
+  transform: scale(0.94);
+}
+
+.tab-icon {
+  margin-bottom: 0.03rem;
+  font-size: 0.31rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.tab-label {
+  font-size: 0.25rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.01rem;
+}
+
+.tab-active {
+  color: #167570;
+  background: linear-gradient(135deg, rgba(210, 239, 226, 0.9), rgba(255, 246, 214, 0.92));
+  box-shadow: inset 0 0 0 0.01rem rgba(22, 117, 112, 0.12);
+}
+
+.tab-active .tab-icon {
+  color: #c39137;
+  text-shadow: 0 0.02rem 0.1rem rgba(195, 145, 55, 0.28);
+}
+
+/* ---------- 网页专有：轻提示与弹窗 ----------
+   对应小程序的 wx.showToast / wx.showModal，由 js/ui.js 动态创建。
+   js/ui.js 的结构：.overlay-layer > .toast、.overlay-layer > .modal-mask > .modal-card。
+   显示/隐藏通过 .visible 类切换（toast 与 modal 各自带过渡）。 */
+
+.overlay-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.6rem + env(safe-area-inset-bottom, 0px));
+  z-index: 420;
+  max-width: min(80%, 4rem);
+  padding: 0.18rem 0.32rem;
+  border: 0.01rem solid rgba(244, 209, 120, 0.45);
+  border-radius: 0.14rem;
+  color: #fff3cd;
+  font-size: 0.24rem;
+  line-height: 1.5;
+  text-align: center;
+  background: rgba(8, 43, 61, 0.94);
+  box-shadow: 0 0.16rem 0.4rem rgba(3, 20, 30, 0.38);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 0.16rem);
+  transition: opacity 0.22s ease, visibility 0.22s ease, transform 0.22s ease;
+}
+
+.toast.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  background: rgba(4, 25, 36, 0.62);
+  -webkit-backdrop-filter: blur(0.04rem);
+  backdrop-filter: blur(0.04rem);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.modal-mask.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: min(100%, 6.4rem);
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 0.32rem;
+  border: 0.02rem solid rgba(255, 255, 255, 0.82);
+  border-radius: 0.28rem;
+  color: #294755;
+  background: #fffdf4;
+  box-shadow: 0 0.24rem 0.55rem rgba(0, 28, 44, 0.3);
+  transform: translateY(0.16rem);
+  transition: transform 0.18s ease;
+}
+
+.modal-mask.visible .modal-card {
+  transform: translateY(0);
+}
+
+.modal-title {
+  color: #244756;
+  font-size: 0.32rem;
+  font-weight: 800;
+}
+
+.modal-body {
+  margin-top: 0.2rem;
+  color: #4d6266;
+  font-size: 0.24rem;
+  line-height: 1.7;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.16rem;
+  margin-top: 0.3rem;
+}
+
+.modal-actions .primary-btn,
+.modal-actions .ghost-btn {
+  flex: 1;
+}
+
+/* 错题详情弹窗由 js/pages/profile.js 以 .wrong-detail 片段注入 */
+.modal-body .wrong-detail p {
+  margin: 0.12rem 0;
+}
+
+.modal-body .wrong-detail img {
+  width: 100%;
+  margin: 0.12rem 0;
+  border-radius: 0.14rem;
+}
+
+/* ---------- 网页专有：读屏专用隐藏类 ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
