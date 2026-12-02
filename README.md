@@ -1,5 +1,9 @@
 # 地图探险家 · 地图学刷题（网页版）
 
+> **线上地址**：<https://zsh-ynnu.github.io/map-explorer-web/>
+> **代码仓库**：<https://github.com/zsh-ynnu/map-explorer-web>
+> 已部署在 GitHub Pages（公开仓库 + 公开访问），手机和电脑都能直接打开。
+
 这是一个**纯静态网页**，由原来的原生微信小程序改造而来。不需要服务器、不需要数据库、不需要 Node 环境，
 把整个文件夹上传到 GitHub Pages（或任何静态托管）就能用。
 
